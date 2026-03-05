@@ -110,6 +110,9 @@ namespace Bloxstrap
         /// </summary>
         public bool HasFileOnDiskChanged()
         {
+            if (!File.Exists(FileLocation))
+                return LastFileHash is not null;
+
             return LastFileHash != MD5Hash.FromFile(FileLocation);
         }
     }
